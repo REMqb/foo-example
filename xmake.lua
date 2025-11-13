@@ -8,10 +8,10 @@ add_requires("libfoo-example1")
 set_policy("package.sync_requires_to_deps", true)
 
 --set_policy("package.resolve_depconflict", true) -- don't work
---set_policy("**.fmt", {override = true, version = "11.2.0"})  -- don't work either
+--add_requireconfs("**.fmt", {override = true, version = "11.2.0"})  -- don't work either
 
 target("foo-example")
     set_kind("binary")
     add_files("src/*.cpp")
-    add_deps("fmt")
-    add_deps("libfoo-example1")
+    add_packages("fmt")
+    add_packages("libfoo-example1")
